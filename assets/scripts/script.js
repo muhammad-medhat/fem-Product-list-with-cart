@@ -26,12 +26,12 @@ function createElement(item) {
                         ${image.tablet} 80w 
                         ${image.desktop} 1200w" />
             <button class="cart-button" aria-label="Add ${name} to Cart">
-              <img  src="./assets/images/icon-add-to-cart.svg" alt="Add ${name} to Cart" class="add-cart">          Add to Cart
+              <img src="./assets/images/icon-add-to-cart.svg" alt="Add ${name} to Cart" class="add-cart">          Add to Cart
             </button> 
             <div class="cart-plus-minus visibility-hidden" 
                 data-name="${name}" 
-                data-itemQuantity=${itemQuantity}>
-
+                data-qty=${itemQuantity}>
+                <!-------- setup --------!>
             </div><!-- /.cart-plus-minus-->
           </div><!-- ./button-container-->
           <div class="cat">${category}</div>
@@ -49,46 +49,44 @@ function toggleButton() {
   // debugger;
   // on clicking add to cart delegate its parent container
   cardsList.addEventListener("click", (event) => {
-    // console.log(event);
     if (
       event.target.classList.contains("cart-button") ||
       event.target.closest(".cart-button")
     ) {
       const button = event.target.closest(".cart-button");
-      // console.log("Button clicked:", button);
       if (button) {
         button.classList.add("active");
-        // console.log(button);
+        // console.log("Button clicked:", button);
       }
       debugger;
       // get the plus-minus container
       const cartPlusMinus = button.nextElementSibling;
-      // console.log(cartPlusMinus);
       if (cartPlusMinus) {
+        // console.log("+-====================", cartPlusMinus);
         cartPlusMinus.classList.add("active");
-        console.log("+-", cartPlusMinus);
         cartPlusMinus.classList.toggle("visibility-hidden");
-        const name = button.getAttribute("data-name");
-        const itemQuantity = button.getAttribute("data-itemQuantity");
-
-        setupCartPlusMinus(event, name, itemQuantity);
+        const name = cartPlusMinus.dataset.name;
+        const itemQuantity = cartPlusMinus.dataset.qty;
+        setupCartPlusMinus(cartPlusMinus, name, itemQuantity);
       }
     }
   });
 }
-function setupCartPlusMinus(e, name, itemQuantity) {
+function setupCartPlusMinus(btn, name, itemQuantity) {
   console.log("setup-name", name);
   // console.log("setup-itemQuantity", itemQuantity);
   // console.log(e);
-  debugger;
-  const plusMinusButton = e.target.closest(".cart-plus-minus");
+  // debugger;
+  const plusMinusButton = btn;
   console.log("plus", plusMinusButton);
-
-  // const { name } = item;
-  const cont = `
+  if (plusMinusButton) {
+    plusMinusButton.classList.remove("visibility-hidden");
+    const str = `
               <span class="access-hidden">${name} Quantity</span>
               <button class="more-less decrement" aria-label="Decrease Quantity"> - </button>
               <span class="item-quantity">${itemQuantity}</span>
               <button class="more-less increment" aria-label="Increase Quantity"> + </button>
               `;
+    plusMinusButton.insertAdjacentHTML("beforeend", str);
+  }
 }
